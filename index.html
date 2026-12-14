@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ember — Wood-Fired Kitchen & Bar in SoHo, NYC</title>
+  <meta name="description" content="Ember is a live-fire kitchen and bar in SoHo, New York. Seasonal plates, natural wine and a warm room. Reserve your table.">
+  <meta name="theme-color" content="#15120e">
+  <meta property="og:title" content="Ember — Wood-Fired Kitchen & Bar">
+  <meta property="og:description" content="Cooked over fire. Served with soul. A seasonal live-fire kitchen in SoHo, NYC.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ce4b24'/%3E%3Cpath d='M33 11c5 9 14 15 14 26a15 15 0 1 1-30 0c0-7 4-12 8-16 1 5 2 8 6 10 1-8-1-14 2-20Z' fill='%23fbf8f2'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-bone: #f6f1e8;
+      --color-cream: #fbf8f2;
+      --color-sand: #eae0d0;
+      --color-ink: #15120e;
+      --color-olive: #66705a;
+      --color-ember: #ce4b24;
+      --color-ember-dark: #a83a19;
+      --color-ember-light: #f08a63;
+      --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Safety net: if the interaction script never boots, show all content.
+    window.setTimeout(function () {
+      if (!document.documentElement.hasAttribute('data-js-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2500);
+  </script>
+</head>
+
+<body class="bg-bone font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-bone">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
+    <div class="shell flex items-center justify-between gap-6 py-4 lg:py-5">
+      <a href="#home" class="flex items-center gap-3" aria-label="Ember — home">
+        <span class="grid size-9 place-items-center rounded-full bg-ember text-white shadow-[0_8px_24px_-10px_rgba(206,75,36,0.9)]">
+          <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2c1.9 3.4 5.6 5.9 5.6 10.4a5.6 5.6 0 1 1-11.2 0c0-2.7 1.6-4.7 3.2-6.2.3 1.8.7 3 2 3.9.3-3.1-.7-5.4.4-8.1Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="font-display text-lg font-semibold uppercase tracking-[0.26em]">Ember</span>
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <a class="nav-link rounded-full px-4 py-2 text-[13px] font-medium tracking-wide" data-section="new-dishes" href="#new-dishes">New dishes</a>
+        <a class="nav-link rounded-full px-4 py-2 text-[13px] font-medium tracking-wide" data-section="menu" href="#menu">Menu</a>
+        <a class="nav-link rounded-full px-4 py-2 text-[13px] font-medium tracking-wide" data-section="hours" href="#hours">Hours</a>
+        <a class="nav-link rounded-full px-4 py-2 text-[13px] font-medium tracking-wide" data-section="contact" href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="tel:+12125550148" class="hidden text-[13px] font-medium tracking-wide transition hover:opacity-70 xl:block">(212) 555-0148</a>
+        <a href="#reserve" class="hidden items-center gap-2 rounded-full bg-ember px-5 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-ember/20 transition hover:bg-ember-dark sm:inline-flex">
+          Reserve a table
+        </a>
+        <button id="menu-toggle" type="button" class="menu-toggle lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 bg-ink text-bone lg:hidden" aria-hidden="true">
+    <div class="flex h-full flex-col justify-between overflow-y-auto px-6 pb-8 pt-28 sm:px-10">
+      <nav aria-label="Mobile" class="mt-2">
+        <a href="#new-dishes" class="mobile-link flex items-baseline justify-between border-b border-white/10 py-4" style="--i:0">
+          <span class="font-display text-4xl font-light tracking-tight sm:text-5xl">New dishes</span>
+          <span class="text-[10px] tracking-[0.25em] text-ember-light">01</span>
+        </a>
+        <a href="#menu" class="mobile-link flex items-baseline justify-between border-b border-white/10 py-4" style="--i:1">
+          <span class="font-display text-4xl font-light tracking-tight sm:text-5xl">Menu</span>
+          <span class="text-[10px] tracking-[0.25em] text-ember-light">02</span>
+        </a>
+        <a href="#reserve" class="mobile-link flex items-baseline justify-between border-b border-white/10 py-4" style="--i:2">
+          <span class="font-display text-4xl font-light tracking-tight sm:text-5xl">Reserve</span>
+          <span class="text-[10px] tracking-[0.25em] text-ember-light">03</span>
+        </a>
+        <a href="#hours" class="mobile-link flex items-baseline justify-between border-b border-white/10 py-4" style="--i:3">
+          <span class="font-display text-4xl font-light tracking-tight sm:text-5xl">Hours</span>
+          <span class="text-[10px] tracking-[0.25em] text-ember-light">04</span>
+        </a>
+        <a href="#contact" class="mobile-link flex items-baseline justify-between border-b border-white/10 py-4" style="--i:4">
+          <span class="font-display text-4xl font-light tracking-tight sm:text-5xl">Contact</span>
+          <span class="text-[10px] tracking-[0.25em] text-ember-light">05</span>
+        </a>
+      </nav>
+
+      <div class="mt-10 space-y-5">
+        <a href="tel:+12125550148" class="mobile-link block font-display text-2xl" style="--i:5">(212) 555-0148</a>
+        <p class="mobile-link text-sm leading-relaxed text-bone/50" style="--i:6">214 Mercer Street, SoHo<br>New York, NY 10012</p>
+        <div class="mobile-link flex gap-5 text-[11px] uppercase tracking-[0.2em] text-bone/50" style="--i:7">
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="transition hover:text-bone">Instagram</a>
+          <a href="https://maps.google.com/?q=214+Mercer+Street+New+York" target="_blank" rel="noopener" class="transition hover:text-bone">Directions</a>
+        </div>
+        <a href="#reserve" class="mobile-link flex w-full items-center justify-center rounded-full bg-ember px-6 py-4 text-sm font-semibold text-white" style="--i:8">Reserve a table</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="home" class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-cream">
+      <img
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80"
+        alt="Warm, low-lit dining room at Ember"
+        class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        fetchpriority="high"
+      >
+      <div class="absolute inset-0 -z-10 bg-ink/55"></div>
+      <div class="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/35 to-ink/25"></div>
+      <div class="absolute inset-0 -z-10 bg-linear-to-r from-ink/80 via-ink/20 to-transparent"></div>
+
+      <div class="shell relative pb-10 pt-40 sm:pb-12 lg:pb-14">
+        <div class="max-w-5xl">
+          <div data-reveal class="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-cream/80 backdrop-blur-md">
+            <span class="relative flex size-1.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember-light opacity-75"></span>
+              <span class="relative inline-flex size-1.5 rounded-full bg-ember-light"></span>
+            </span>
+            Winter menu &middot; Now serving
+          </div>
+
+          <h1 data-reveal style="--reveal-delay:90ms" class="mt-7 max-w-4xl font-display text-[clamp(3rem,8vw,7.25rem)] font-light leading-[0.94] tracking-[-0.04em]">
+            Cooked over fire.<br>
+            <span class="text-ember-light">Served with soul.</span>
+          </h1>
+
+          <div class="mt-9 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
+            <p data-reveal style="--reveal-delay:180ms" class="max-w-md text-[15px] leading-relaxed text-cream/65">
+              A neighbourhood kitchen in SoHo, built around a live-fire hearth,
+              seasonal produce and a very good glass of wine.
+            </p>
+            <div data-reveal style="--reveal-delay:260ms" class="flex flex-wrap gap-3">
+              <a href="#reserve" class="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-ember/25 transition duration-300 hover:-translate-y-0.5 hover:bg-ember-dark">
+                Reserve a table
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#menu" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-white/10">
+                Explore the menu
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal style="--reveal-delay:340ms" class="mt-12 grid gap-5 border-t border-white/15 pt-6 sm:grid-cols-3 sm:gap-8">
+          <div>
+            <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-cream/70">Today</p>
+            <p id="hero-today-hours" class="mt-1.5 font-display text-lg font-normal">5:00 PM &ndash; 10:00 PM</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-cream/70">Find us</p>
+            <p class="mt-1.5 font-display text-lg font-normal">214 Mercer St, SoHo</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-cream/70">Guest rating</p>
+            <p class="mt-1.5 font-display text-lg font-normal">4.9 <span class="text-ember-light">&#9733;</span> &middot; 1,200+ reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <span class="absolute bottom-32 right-8 hidden text-[10px] uppercase tracking-[0.42em] text-cream/70 [writing-mode:vertical-rl] xl:block" aria-hidden="true">SoHo &middot; New York</span>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="overflow-hidden border-y border-white/10 bg-ink py-4 text-cream/60" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Live-fire kitchen <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Seasonal produce <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Natural wine <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">SoHo, New York <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Walk-ins at the bar <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Est. 2019 <span class="text-ember-light">&#10022;</span></span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item">Live-fire kitchen <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Seasonal produce <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Natural wine <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">SoHo, New York <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Walk-ins at the bar <span class="text-ember-light">&#10022;</span></span>
+          <span class="marquee-item">Est. 2019 <span class="text-ember-light">&#10022;</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STORY ============ -->
+    <section id="story" class="section-pad bg-bone">
+      <div class="shell grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+        <div class="relative" data-reveal>
+          <div class="absolute -bottom-5 -right-5 h-full w-full rounded-[2rem] bg-sand"></div>
+          <div class="relative aspect-square overflow-hidden rounded-[2rem] bg-sand sm:aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=80"
+              alt="A chef plating a dish under warm lights in the Ember kitchen"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            >
+            <div class="absolute inset-x-4 bottom-4 rounded-2xl bg-cream/95 p-5 backdrop-blur-md sm:right-auto sm:max-w-[16rem]">
+              <p class="font-display text-3xl font-medium tracking-tight">6 seats</p>
+              <p class="mt-1 text-xs leading-relaxed text-ink/65">at the chef's counter, right beside the fire</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal style="--reveal-delay:120ms">
+          <p class="eyebrow text-ember-dark">Our story</p>
+          <h2 class="mt-4 font-display text-[clamp(2.25rem,4.4vw,4rem)] font-light leading-[1.02] tracking-[-0.03em]">
+            A neighbourhood room, built around a live fire.
+          </h2>
+          <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-ink/65">
+            Ember started with one idea: cook everything over flame, keep the room warm,
+            and let the produce do the talking. Seven years on, the hearth still burns from
+            first service to last.
+          </p>
+          <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/65">
+            Our menu changes with the market, our wine list leans natural, and the bar keeps
+            a seat free for anyone who wanders in. No theatre &mdash; just fire, salt and
+            very good company.
+          </p>
+
+          <div class="mt-9 grid grid-cols-3 gap-4 border-t border-ink/10 pt-6">
+            <div>
+              <p class="font-display text-3xl font-light tracking-tight">45</p>
+              <p class="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink/65">Day dry-aged</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl font-light tracking-tight">100%</p>
+              <p class="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink/65">Live fire</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl font-light tracking-tight">'19</p>
+              <p class="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink/65">Opened in SoHo</p>
+            </div>
+          </div>
+
+          <a href="#reserve" class="group mt-8 inline-flex items-center gap-3 text-sm font-semibold text-ink">
+            Book the chef's counter
+            <span class="grid size-8 place-items-center rounded-full border border-ink/15 transition duration-300 group-hover:bg-ink group-hover:text-cream">
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEW DISHES ============ -->
+    <section id="new-dishes" class="section-pad bg-cream">
+      <div class="shell">
+        <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl" data-reveal>
+            <p class="eyebrow text-ember-dark">New this season</p>
+            <h2 class="mt-4 font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[1.0] tracking-[-0.035em]">
+              Fresh from the hearth.
+            </h2>
+            <p class="mt-5 max-w-lg text-[15px] leading-relaxed text-ink/60">
+              Three plates our kitchen can't stop talking about &mdash; built from this
+              week's market haul and finished over open flame.
+            </p>
+          </div>
+          <a href="#menu" class="group inline-flex items-center gap-3 self-start text-sm font-semibold md:self-auto" data-reveal style="--reveal-delay:100ms">
+            View the full menu
+            <span class="grid size-9 place-items-center rounded-full border border-ink/15 transition duration-300 group-hover:bg-ink group-hover:text-cream">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="group" data-reveal>
+            <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sand">
+              <img
+                src="https://images.unsplash.com/photo-1666781301579-7636c87503fa?auto=format&fit=crop&w=900&q=80"
+                alt="Hearth-roasted duck with sour cherry and charred greens"
+                class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.045]"
+                loading="lazy"
+              >
+              <div class="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-transparent"></div>
+              <span class="absolute left-4 top-4 rounded-full bg-cream/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink backdrop-blur">New</span>
+              <span class="absolute bottom-4 right-4 rounded-full bg-ink/70 px-3.5 py-1.5 text-xs font-semibold text-cream backdrop-blur">$36</span>
+            </div>
+            <div class="mt-5 flex items-start justify-between gap-4">
+              <h3 class="font-display text-2xl font-normal tracking-tight">Hearth-roasted duck</h3>
+              <span class="mt-1 rounded-full border border-ink/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink/65">GF</span>
+            </div>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink/65">
+              Burnt honey glaze, sour cherry, charred chicory. The one our regulars keep asking for.
+            </p>
+          </article>
+
+          <article class="group" data-reveal style="--reveal-delay:100ms">
+            <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sand">
+              <img
+                src="https://images.unsplash.com/photo-1609770424775-39ec362f2d94?auto=format&fit=crop&w=900&q=80"
+                alt="Wild mushroom risotto with crisped sage"
+                class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.045]"
+                loading="lazy"
+              >
+              <div class="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-transparent"></div>
+              <span class="absolute left-4 top-4 rounded-full bg-cream/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink backdrop-blur">New</span>
+              <span class="absolute bottom-4 right-4 rounded-full bg-ink/70 px-3.5 py-1.5 text-xs font-semibold text-cream backdrop-blur">$27</span>
+            </div>
+            <div class="mt-5 flex items-start justify-between gap-4">
+              <h3 class="font-display text-2xl font-normal tracking-tight">Wild mushroom risotto</h3>
+              <span class="mt-1 rounded-full border border-ink/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink/65">V</span>
+            </div>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink/65">
+              Hen of the woods, aged parmesan, crisped sage &mdash; finished with a little time by the fire.
+            </p>
+          </article>
+
+          <article class="group sm:col-span-2 lg:col-span-1" data-reveal style="--reveal-delay:200ms">
+            <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sand">
+              <img
+                src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80"
+                alt="Burnt honey panna cotta with macerated strawberries"
+                class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.045]"
+                loading="lazy"
+              >
+              <div class="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-transparent"></div>
+              <span class="absolute left-4 top-4 rounded-full bg-cream/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink backdrop-blur">New</span>
+              <span class="absolute bottom-4 right-4 rounded-full bg-ink/70 px-3.5 py-1.5 text-xs font-semibold text-cream backdrop-blur">$13</span>
+            </div>
+            <div class="mt-5 flex items-start justify-between gap-4">
+              <h3 class="font-display text-2xl font-normal tracking-tight">Burnt honey panna cotta</h3>
+              <span class="mt-1 rounded-full border border-ink/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink/65">GF</span>
+            </div>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink/65">
+              Charred honey, macerated strawberries, toasted almond. Save room &mdash; you'll be glad you did.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section id="menu" class="section-pad relative overflow-hidden bg-ink text-bone">
+      <div class="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-ember/10 blur-[120px]" aria-hidden="true"></div>
+      <div class="shell relative">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <p class="eyebrow justify-center text-ember-light">The menu</p>
+          <h2 class="mt-4 font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[1.0] tracking-[-0.035em]">
+            Cooked simply. Served generously.
+          </h2>
+          <p class="mt-5 text-[15px] leading-relaxed text-bone/55">
+            The menu moves with the season. What follows is today's snapshot &mdash;
+            if you see something you like, we'd recommend reserving ahead.
+          </p>
+        </div>
+
+        <div class="mt-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter the menu by course" data-reveal>
+          <button type="button" class="menu-tab is-active" data-filter="starters" aria-pressed="true">Starters</button>
+          <button type="button" class="menu-tab" data-filter="mains" aria-pressed="false">Mains</button>
+          <button type="button" class="menu-tab" data-filter="desserts" aria-pressed="false">Desserts</button>
+          <button type="button" class="menu-tab" data-filter="drinks" aria-pressed="false">Drinks</button>
+        </div>
+        <p id="menu-count" class="mt-4 text-center text-[10px] uppercase tracking-[0.22em] text-bone/60" aria-live="polite">4 items</p>
+
+        <div class="mx-auto mt-10 max-w-5xl">
+          <div id="menu-grid" class="grid gap-x-14 gap-y-9 md:grid-cols-2">
+            <!-- starters -->
+            <article class="menu-item group" data-category="starters">
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Sourdough &amp; cultured butter</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$9</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Stone-baked sourdough, smoked sea salt, honeycomb butter.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">V</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="starters">
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Charred octopus</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$19</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Calabrian nduja, pickled fennel, lemon oil.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="starters">
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Burrata &amp; blood orange</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$17</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Basil oil, toasted pistachio, winter citrus, sea salt.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">V</span>
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="starters">
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Ember flatbread</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$15</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Taleggio, wild honey, thyme, cracked pepper.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">V</span>
+              </div>
+            </article>
+
+            <!-- mains -->
+            <article class="menu-item group" data-category="mains" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">45-day dry-aged ribeye</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$54</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Bone marrow butter, charred shallot, watercress.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="mains" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Hearth-roasted duck</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$36</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Burnt honey glaze, chicory, sour cherry.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="mains" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Miso-glazed cod</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$33</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Bok choy, ginger dashi, toasted sesame.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="mains" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Wild mushroom risotto</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$27</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Hen of the woods, aged parmesan, thyme, crisped sage.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">V</span>
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group md:col-span-2" data-category="mains" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">The Ember burger</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$23</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Dry-aged beef, smoked cheddar, house pickles, burnt onion aioli, hearth fries.</p>
+            </article>
+
+            <!-- desserts -->
+            <article class="menu-item group" data-category="desserts" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Burnt honey panna cotta</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$13</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Charred honey, poached pear, toasted almond.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="desserts" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Dark chocolate torte</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$14</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Olive oil, flaky salt, cr&egrave;me fra&icirc;che.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">V</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="desserts" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Basque cheesecake</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$13</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Vanilla bean, macerated berries.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">V</span>
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <article class="menu-item group" data-category="desserts" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Wood-fired pineapple</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$12</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Rum caramel, lime, coconut sorbet.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">VG</span>
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">GF</span>
+              </div>
+            </article>
+
+            <!-- drinks -->
+            <article class="menu-item group" data-category="drinks" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Smoked old fashioned</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$17</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Rye, maple, applewood smoke, burnt orange.</p>
+            </article>
+
+            <article class="menu-item group" data-category="drinks" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Ember negroni</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$16</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Gin, Campari, burnt orange, sweet vermouth.</p>
+            </article>
+
+            <article class="menu-item group" data-category="drinks" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Yuzu spritz</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$14</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Prosecco, yuzu, elderflower, soda.</p>
+            </article>
+
+            <article class="menu-item group" data-category="drinks" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Garden &amp; tonic</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$11</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Zero-proof: yuzu, verjus, rosemary, tonic.</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-bone/60">0%</span>
+              </div>
+            </article>
+
+            <article class="menu-item group md:col-span-2" data-category="drinks" hidden>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-xl font-normal tracking-tight transition-colors group-hover:text-ember-light">Natural wine by the glass</h3>
+                <span class="mb-1 flex-1 border-b border-dotted border-white/20"></span>
+                <span class="font-display text-lg">$14</span>
+              </div>
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-bone/50">Ask your server for today's pour &mdash; low intervention, high character.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="mx-auto mt-14 flex max-w-5xl flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 text-center sm:flex-row sm:text-left" data-reveal>
+          <p class="text-[11px] leading-relaxed tracking-wide text-bone/60">
+            <span class="text-bone/70">V</span> vegetarian &nbsp;&middot;&nbsp;
+            <span class="text-bone/70">VG</span> vegan &nbsp;&middot;&nbsp;
+            <span class="text-bone/70">GF</span> gluten-free
+            <span class="mx-2 hidden text-bone/20 sm:inline">/</span>
+            <br class="sm:hidden">Ask us about allergens &mdash; we're happy to adjust.
+          </p>
+          <a href="#reserve" class="group inline-flex items-center gap-3 text-sm font-semibold text-cream">
+            Reserve a table
+            <span class="grid size-9 place-items-center rounded-full border border-white/20 transition duration-300 group-hover:border-ember group-hover:bg-ember">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESERVATION ============ -->
+    <section id="reserve" class="section-pad bg-bone">
+      <div class="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch lg:gap-16">
+        <div class="relative min-h-[28rem] overflow-hidden rounded-[2rem] bg-ink" data-reveal>
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
+            alt="The warm, timber-lined dining room at Ember"
+            class="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          >
+          <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-ink/10"></div>
+          <div class="absolute inset-x-0 top-0 flex justify-end p-5">
+            <span class="rounded-full border border-white/20 bg-ink/35 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-cream backdrop-blur-md">Walk-ins welcome at the bar</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 text-cream sm:p-8">
+            <p class="eyebrow text-ember-light">Private dining</p>
+            <h3 class="mt-3 font-display text-3xl font-light tracking-tight">A room for your people.</h3>
+            <p class="mt-2 max-w-sm text-[13px] leading-relaxed text-cream/60">
+              Chef's counter buyouts, long-table dinners and celebrations for 9 to 40 guests.
+            </p>
+            <a href="mailto:events@embersoho.com" class="group mt-4 inline-flex items-center gap-2 text-xs font-semibold text-cream">
+              events@embersoho.com
+              <svg class="size-3.5 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div data-reveal style="--reveal-delay:120ms">
+          <p class="eyebrow text-ember-dark">Reservations</p>
+          <h2 class="mt-4 font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[1.0] tracking-[-0.035em]">
+            Reserve your table.
+          </h2>
+          <p class="mt-5 max-w-lg text-[15px] leading-relaxed text-ink/60">
+            We hold a handful of tables for walk-ins each night, but the room fills fast
+            on weekends. Tell us when you'd like to come and we'll take care of the rest.
+          </p>
+
+          <form id="reservation-form" class="mt-8" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="res-name" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Full name <span class="text-ember-dark">*</span></label>
+                <input id="res-name" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required
+                  class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3.5 text-sm text-ink placeholder:text-ink/45 outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10">
+                <p class="mt-1.5 hidden text-xs font-medium text-red-700" aria-live="polite" data-error-for="name"></p>
+              </div>
+
+              <div>
+                <label for="res-email" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Email <span class="text-ember-dark">*</span></label>
+                <input id="res-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required
+                  class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3.5 text-sm text-ink placeholder:text-ink/45 outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10">
+                <p class="mt-1.5 hidden text-xs font-medium text-red-700" aria-live="polite" data-error-for="email"></p>
+              </div>
+
+              <div>
+                <label for="res-phone" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Phone <span class="normal-case tracking-normal text-ink/60">(optional)</span></label>
+                <input id="res-phone" name="phone" type="tel" autocomplete="tel" placeholder="(212) 555-0148"
+                  class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3.5 text-sm text-ink placeholder:text-ink/45 outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10">
+                <p class="mt-1.5 hidden text-xs font-medium text-red-700" aria-live="polite" data-error-for="phone"></p>
+              </div>
+
+              <div>
+                <label for="res-date" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Date <span class="text-ember-dark">*</span></label>
+                <input id="res-date" name="date" type="date" required
+                  class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3.5 text-sm text-ink outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10">
+                <p class="mt-1.5 hidden text-xs font-medium text-red-700" aria-live="polite" data-error-for="date"></p>
+              </div>
+
+              <div>
+                <label for="res-time" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Time <span class="text-ember-dark">*</span></label>
+                <div class="relative">
+                  <select id="res-time" name="time" required
+                    class="w-full appearance-none rounded-xl border border-ink/15 bg-cream px-4 py-3.5 pr-10 text-sm text-ink outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10">
+                    <option value="">Select a time</option>
+                  </select>
+                  <svg class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/65" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <p class="mt-1.5 hidden text-xs font-medium text-red-700" aria-live="polite" data-error-for="time"></p>
+              </div>
+
+              <div>
+                <label for="res-guests" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Guests <span class="text-ember-dark">*</span></label>
+                <div class="relative">
+                  <select id="res-guests" name="guests" required
+                    class="w-full appearance-none rounded-xl border border-ink/15 bg-cream px-4 py-3.5 pr-10 text-sm text-ink outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10">
+                    <option value="">Party size</option>
+                    <option value="1">1 guest</option>
+                    <option value="2">2 guests</option>
+                    <option value="3">3 guests</option>
+                    <option value="4">4 guests</option>
+                    <option value="5">5 guests</option>
+                    <option value="6">6 guests</option>
+                    <option value="7">7 guests</option>
+                    <option value="8">8 guests</option>
+                    <option value="9+">9+ (private dining)</option>
+                  </select>
+                  <svg class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/65" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <p class="mt-1.5 hidden text-xs font-medium text-red-700" aria-live="polite" data-error-for="guests"></p>
+              </div>
+
+              <div>
+                <label for="res-occasion" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Occasion <span class="normal-case tracking-normal text-ink/60">(optional)</span></label>
+                <div class="relative">
+                  <select id="res-occasion" name="occasion"
+                    class="w-full appearance-none rounded-xl border border-ink/15 bg-cream px-4 py-3.5 pr-10 text-sm text-ink outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10">
+                    <option value="">Just dinner</option>
+                    <option>Birthday</option>
+                    <option>Anniversary</option>
+                    <option>Date night</option>
+                    <option>Business</option>
+                    <option>Celebration</option>
+                  </select>
+                  <svg class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/65" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="res-notes" class="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/65">Anything we should know? <span class="normal-case tracking-normal text-ink/60">(optional)</span></label>
+                <textarea id="res-notes" name="notes" rows="3" placeholder="Allergies, a quiet corner, a favourite wine&hellip;"
+                  class="w-full resize-none rounded-xl border border-ink/15 bg-cream px-4 py-3.5 text-sm text-ink placeholder:text-ink/45 outline-none transition focus:border-ember focus:ring-4 focus:ring-ember/10"></textarea>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <button id="res-submit" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-ember/20 transition duration-300 hover:-translate-y-0.5 hover:bg-ember-dark disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+                Request a table
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="text-xs leading-relaxed text-ink/65">We'll confirm by email within 2 hours.<br class="hidden sm:block"> Parties of 9+ are handled by our events team.</p>
+            </div>
+          </form>
+
+          <div id="reservation-success" class="rounded-[1.5rem] border border-olive/25 bg-cream p-6 sm:p-8" hidden tabindex="-1">
+            <div class="flex size-12 items-center justify-center rounded-full bg-olive text-cream">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-3xl font-light tracking-tight">Table requested.</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-ink/60">
+              Thanks, <span id="success-name" class="font-semibold text-ink">Alex</span> &mdash;
+              we've got your request. A confirmation will land in your inbox shortly.
+            </p>
+            <dl class="mt-6 space-y-3 border-y border-ink/10 py-5 text-sm">
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-ink/65">When</dt>
+                <dd id="success-date" class="text-right font-medium">—</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-ink/65">Time</dt>
+                <dd id="success-time" class="text-right font-medium">—</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-ink/65">Party</dt>
+                <dd id="success-guests" class="text-right font-medium">—</dd>
+              </div>
+            </dl>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button id="res-again" type="button" class="rounded-full border border-ink/15 px-5 py-3 text-xs font-semibold text-ink transition hover:border-ink/30 hover:bg-bone">
+                Book another table
+              </button>
+              <a href="#menu" class="rounded-full bg-ink px-5 py-3 text-xs font-semibold text-cream transition hover:bg-ink/85">
+                Browse the menu
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOURS ============ -->
+    <section id="hours" class="section-pad bg-sand">
+      <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="eyebrow text-ember-dark">Opening hours</p>
+          <h2 class="mt-4 font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[1.0] tracking-[-0.035em]">
+            Pull up a chair.
+          </h2>
+          <p class="mt-5 max-w-md text-[15px] leading-relaxed text-ink/65">
+            Dinner from five, long lunches on the weekend, and the bar pouring
+            until close. The fire is lit either way.
+          </p>
+
+          <div class="mt-8 rounded-[1.75rem] bg-ink p-6 text-bone shadow-[0_24px_60px_-30px_rgba(21,18,14,0.7)] sm:p-7">
+            <div class="flex items-center gap-3">
+              <span id="open-status-dot" class="status-dot status-closed" aria-hidden="true"></span>
+              <p id="open-status" class="font-display text-2xl font-normal tracking-tight">Checking hours&hellip;</p>
+            </div>
+            <p id="open-status-detail" class="mt-2 text-sm text-bone/55">All times Eastern.</p>
+            <div class="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <span class="text-[10px] uppercase tracking-[0.18em] text-bone/60">All times ET</span>
+              <a href="#reserve" class="group inline-flex items-center gap-2 text-xs font-semibold text-cream transition hover:text-ember-light">
+                Reserve a table
+                <svg class="size-3.5 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <p class="mt-4 text-xs leading-relaxed text-ink/65">
+            Kitchen closes 30 minutes before the room. Holiday hours may vary &mdash;
+            give us a call if you're planning a special visit.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal style="--reveal-delay:120ms">
+          <div class="rounded-[2rem] border border-ink/10 bg-cream p-5 sm:p-8">
+            <div class="flex items-end justify-between gap-4 border-b border-ink/10 pb-5">
+              <h3 class="font-display text-xl font-medium tracking-tight">The week ahead</h3>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-ink/65">Dinner &amp; drinks</span>
+            </div>
+
+            <div class="mt-4 space-y-1">
+              <div class="hours-row" data-day="1">
+                <span class="hours-day">Monday</span>
+                <span class="hours-dots" aria-hidden="true"></span>
+                <span class="hours-time">5:00 PM &ndash; 10:00 PM</span>
+                <span data-today class="hidden rounded-full bg-ember px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">Today</span>
+              </div>
+              <div class="hours-row" data-day="2">
+                <span class="hours-day">Tuesday</span>
+                <span class="hours-dots" aria-hidden="true"></span>
+                <span class="hours-time">5:00 PM &ndash; 10:00 PM</span>
+                <span data-today class="hidden rounded-full bg-ember px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">Today</span>
+              </div>
+              <div class="hours-row" data-day="3">
+                <span class="hours-day">Wednesday</span>
+                <span class="hours-dots" aria-hidden="true"></span>
+                <span class="hours-time">5:00 PM &ndash; 10:00 PM</span>
+                <span data-today class="hidden rounded-full bg-ember px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">Today</span>
+              </div>
+              <div class="hours-row" data-day="4">
+                <span class="hours-day">Thursday</span>
+                <span class="hours-dots" aria-hidden="true"></span>
+                <span class="hours-time">5:00 PM &ndash; 11:00 PM</span>
+                <span data-today class="hidden rounded-full bg-ember px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">Today</span>
+              </div>
+              <div class="hours-row" data-day="5">
+                <span class="hours-day">Friday</span>
+                <span class="hours-dots" aria-hidden="true"></span>
+                <span class="hours-time">12:00 PM &ndash; 11:30 PM</span>
+                <span data-today class="hidden rounded-full bg-ember px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">Today</span>
+              </div>
+              <div class="hours-row" data-day="6">
+                <span class="hours-day">Saturday</span>
+                <span class="hours-dots" aria-hidden="true"></span>
+                <span class="hours-time">11:00 AM &ndash; 11:30 PM</span>
+                <span data-today class="hidden rounded-full bg-ember px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">Today</span>
+              </div>
+              <div class="hours-row" data-day="0">
+                <span class="hours-day">Sunday</span>
+                <span class="hours-dots" aria-hidden="true"></span>
+                <span class="hours-time">11:00 AM &ndash; 9:00 PM</span>
+                <span data-today class="hidden rounded-full bg-ember px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white">Today</span>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl bg-bone p-4">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ember-dark">The bar</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-ink/65">Walk-ins are always welcome &mdash; we keep six stools free every night.</p>
+              </div>
+              <div class="rounded-2xl bg-bone p-4">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ember-dark">Larger groups</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-ink/65">Parties of 9 or more, email <a href="mailto:events@embersoho.com" class="font-semibold text-ink underline decoration-ink/20 underline-offset-2 hover:decoration-ember">events@embersoho.com</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section id="reviews" class="section-pad bg-cream">
+      <div class="shell">
+        <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between" data-reveal>
+          <div class="max-w-2xl">
+            <p class="eyebrow text-ember-dark">Word of mouth</p>
+            <h2 class="mt-4 font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[1.0] tracking-[-0.035em]">
+              Loved by the neighbourhood.
+            </h2>
+          </div>
+          <div class="flex items-center gap-4 self-start rounded-2xl border border-ink/10 bg-bone px-5 py-4 md:self-auto">
+            <p class="font-display text-4xl font-light tracking-tight">4.9</p>
+            <div>
+              <div class="flex gap-0.5 text-sm text-ember-dark" aria-label="4.9 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="mt-1 text-[10px] uppercase tracking-[0.14em] text-ink/65">1,200+ reviews</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          <figure class="flex h-full flex-col justify-between rounded-[1.5rem] border border-ink/10 bg-bone p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-30px_rgba(21,18,14,0.35)] sm:p-7" data-reveal>
+            <div>
+              <div class="flex gap-1 text-xs text-ember-dark" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="mt-5 font-display text-xl font-light leading-snug tracking-tight text-ink/90">
+                &ldquo;The duck alone is worth crossing town for. Warm room, sharp service, zero pretence.&rdquo;
+              </blockquote>
+            </div>
+            <figcaption class="mt-8 flex items-center gap-3 border-t border-ink/10 pt-5">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80" alt="" class="size-10 rounded-full object-cover" loading="lazy" aria-hidden="true">
+              <div>
+                <p class="text-sm font-semibold">Maya R.</p>
+                <p class="text-[10px] uppercase tracking-[0.14em] text-ink/65">Google review</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="flex h-full flex-col justify-between rounded-[1.5rem] border border-ink/10 bg-bone p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-30px_rgba(21,18,14,0.35)] sm:p-7" data-reveal style="--reveal-delay:100ms">
+            <div>
+              <div class="flex gap-1 text-xs text-ember-dark" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="mt-5 font-display text-xl font-light leading-snug tracking-tight text-ink/90">
+                &ldquo;We came for a birthday and stayed for the amaro list. Every plate had a little smoke to it.&rdquo;
+              </blockquote>
+            </div>
+            <figcaption class="mt-8 flex items-center gap-3 border-t border-ink/10 pt-5">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80" alt="" class="size-10 rounded-full object-cover" loading="lazy" aria-hidden="true">
+              <div>
+                <p class="text-sm font-semibold">Daniel K.</p>
+                <p class="text-[10px] uppercase tracking-[0.14em] text-ink/65">Resy diner</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="flex h-full flex-col justify-between rounded-[1.5rem] border border-ink/10 bg-bone p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-30px_rgba(21,18,14,0.35)] sm:p-7" data-reveal style="--reveal-delay:200ms">
+            <div>
+              <div class="flex gap-1 text-xs text-ember-dark" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="mt-5 font-display text-xl font-light leading-snug tracking-tight text-ink/90">
+                &ldquo;Best neighbourhood spot in SoHo. Get the flatbread, the ribeye and the panna cotta.&rdquo;
+              </blockquote>
+            </div>
+            <figcaption class="mt-8 flex items-center gap-3 border-t border-ink/10 pt-5">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80" alt="" class="size-10 rounded-full object-cover" loading="lazy" aria-hidden="true">
+              <div>
+                <p class="text-sm font-semibold">Priya S.</p>
+                <p class="text-[10px] uppercase tracking-[0.14em] text-ink/65">Google review</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section-pad bg-bone">
+      <div class="shell grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
+        <div data-reveal>
+          <p class="eyebrow text-ember-dark">Find us</p>
+          <h2 class="mt-4 font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[1.0] tracking-[-0.035em]">
+            Tucked into Mercer Street.
+          </h2>
+          <p class="mt-5 max-w-md text-[15px] leading-relaxed text-ink/60">
+            Between Prince and Spring, a short walk from the C and E at Spring Street.
+            Look for the dark green awning and the smell of woodsmoke.
+          </p>
+
+          <div class="mt-8 space-y-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=214+Mercer+Street,+New+York,+NY+10012" target="_blank" rel="noopener" class="group flex items-start gap-4 rounded-2xl border border-ink/10 bg-cream p-4 transition duration-300 hover:-translate-y-0.5 hover:border-ink/20">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ember/10 text-ember-dark">
+                <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/65">Address</span>
+                <span class="mt-1 block text-sm font-medium">214 Mercer Street, SoHo<br>New York, NY 10012</span>
+              </span>
+              <svg class="mt-3 size-4 shrink-0 text-ink/50 transition group-hover:text-ember-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+
+            <a href="tel:+12125550148" class="group flex items-start gap-4 rounded-2xl border border-ink/10 bg-cream p-4 transition duration-300 hover:-translate-y-0.5 hover:border-ink/20">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ember/10 text-ember-dark">
+                <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.8 3.5h2.5l1.4 4-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4 1.4v2.5a2.3 2.3 0 0 1-2.5 2.3A16.8 16.8 0 0 1 4.5 6a2.3 2.3 0 0 1 2.3-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/65">Reservations &amp; general</span>
+                <span class="mt-1 block text-sm font-medium">(212) 555-0148</span>
+              </span>
+              <svg class="mt-3 size-4 shrink-0 text-ink/50 transition group-hover:text-ember-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+
+            <a href="mailto:hello@embersoho.com" class="group flex items-start gap-4 rounded-2xl border border-ink/10 bg-cream p-4 transition duration-300 hover:-translate-y-0.5 hover:border-ink/20">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ember/10 text-ember-dark">
+                <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/65">Email</span>
+                <span class="mt-1 block text-sm font-medium">hello@embersoho.com</span>
+              </span>
+              <svg class="mt-3 size-4 shrink-0 text-ink/50 transition group-hover:text-ember-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-2">
+            <span class="mr-1 text-[10px] uppercase tracking-[0.16em] text-ink/65">Follow</span>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="rounded-full border border-ink/15 px-3.5 py-2 text-[11px] font-semibold transition hover:border-ink/30 hover:bg-ink hover:text-cream">Instagram</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="rounded-full border border-ink/15 px-3.5 py-2 text-[11px] font-semibold transition hover:border-ink/30 hover:bg-ink hover:text-cream">Facebook</a>
+            <a href="https://spotify.com" target="_blank" rel="noopener" class="rounded-full border border-ink/15 px-3.5 py-2 text-[11px] font-semibold transition hover:border-ink/30 hover:bg-ink hover:text-cream">Our playlist</a>
+          </div>
+        </div>
+
+        <div class="relative" data-reveal style="--reveal-delay:120ms">
+          <div class="absolute -bottom-5 -left-5 h-full w-full rounded-[2rem] bg-sand"></div>
+          <div class="relative overflow-hidden rounded-[2rem] border border-ink/10 bg-sand">
+            <iframe
+              title="Map showing Ember at 214 Mercer Street, SoHo, New York"
+              src="https://www.google.com/maps?q=214+Mercer+Street,+New+York,+NY+10012&z=16&output=embed"
+              class="block aspect-[4/3] w-full border-0 grayscale-[0.25] contrast-[1.02]"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <div class="pointer-events-none absolute right-4 top-4 rounded-full border border-white/25 bg-ink/45 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-cream backdrop-blur-md">
+              Mercer &amp; Prince
+            </div>
+            <div class="flex items-center justify-between gap-4 border-t border-ink/10 bg-cream p-4 sm:p-5">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-ember text-white">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-semibold">214 Mercer Street</p>
+                  <p class="text-[10px] uppercase tracking-[0.14em] text-ink/65">SoHo, New York</p>
+                </div>
+              </div>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=214+Mercer+Street,+New+York,+NY+10012" target="_blank" rel="noopener" class="shrink-0 rounded-full bg-ink px-4 py-2.5 text-[11px] font-semibold text-cream transition hover:bg-ember">Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="relative overflow-hidden bg-ink text-bone">
+    <div class="shell relative z-10 pt-20 lg:pt-24">
+      <div class="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+        <div data-reveal>
+          <p class="eyebrow text-ember-light">Come hungry</p>
+          <h2 class="mt-4 max-w-2xl font-display text-[clamp(2.6rem,5.4vw,5rem)] font-light leading-[0.96] tracking-[-0.04em]">
+            See you by the fire.
+          </h2>
+        </div>
+        <div data-reveal style="--reveal-delay:100ms">
+          <p class="max-w-md text-sm leading-relaxed text-bone/55">
+            Table notes: new menus, late-night happenings and the occasional
+            recipe worth keeping. One email a month, no noise.
+          </p>
+          <form id="newsletter-form" class="mt-5 flex flex-col gap-2 sm:flex-row" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" name="newsletter-email" type="email" autocomplete="email" required placeholder="you@example.com"
+              class="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-5 py-3.5 text-sm text-cream placeholder:text-bone/30 outline-none transition focus:border-ember-light focus:ring-4 focus:ring-ember/15">
+            <button type="submit" class="rounded-full bg-ember px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-ember-dark">Subscribe</button>
+          </form>
+          <p id="newsletter-note" class="mt-2 hidden text-xs font-medium text-ember-light" role="status"></p>
+        </div>
+      </div>
+
+      <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr]">
+        <div>
+          <a href="#home" class="inline-flex items-center gap-3" aria-label="Ember — home">
+            <span class="grid size-9 place-items-center rounded-full bg-ember text-white">
+              <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.9 3.4 5.6 5.9 5.6 10.4a5.6 5.6 0 1 1-11.2 0c0-2.7 1.6-4.7 3.2-6.2.3 1.8.7 3 2 3.9.3-3.1-.7-5.4.4-8.1Z" fill="currentColor"/></svg>
+            </span>
+            <span class="font-display text-lg font-semibold uppercase tracking-[0.26em]">Ember</span>
+          </a>
+          <p class="mt-5 max-w-xs text-sm leading-relaxed text-bone/50">
+            A live-fire kitchen and bar in SoHo. Seasonal plates, natural wine
+            and a very warm welcome.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="rounded-full border border-white/15 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-bone/60 transition hover:border-white/30 hover:text-bone">Instagram</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="rounded-full border border-white/15 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-bone/60 transition hover:border-white/30 hover:text-bone">Facebook</a>
+            <a href="https://spotify.com" target="_blank" rel="noopener" class="rounded-full border border-white/15 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-bone/60 transition hover:border-white/30 hover:text-bone">Spotify</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/60">Explore</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-bone/60">
+            <li><a href="#new-dishes" class="transition hover:text-cream">New dishes</a></li>
+            <li><a href="#menu" class="transition hover:text-cream">Menu</a></li>
+            <li><a href="#reserve" class="transition hover:text-cream">Reservations</a></li>
+            <li><a href="#hours" class="transition hover:text-cream">Opening hours</a></li>
+            <li><a href="#reviews" class="transition hover:text-cream">Reviews</a></li>
+            <li><a href="#contact" class="transition hover:text-cream">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/60">Visit</p>
+          <address class="mt-4 space-y-2.5 text-sm not-italic text-bone/60">
+            <p>214 Mercer Street<br>New York, NY 10012</p>
+            <p><a href="tel:+12125550148" class="transition hover:text-cream">(212) 555-0148</a></p>
+            <p><a href="mailto:hello@embersoho.com" class="transition hover:text-cream">hello@embersoho.com</a></p>
+            <p><a href="mailto:events@embersoho.com" class="transition hover:text-cream">events@embersoho.com</a></p>
+          </address>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/60">Hours</p>
+          <dl class="mt-4 space-y-2.5 text-sm text-bone/60">
+            <div class="flex justify-between gap-3"><dt>Mon &ndash; Wed</dt><dd>5 &ndash; 10 pm</dd></div>
+            <div class="flex justify-between gap-3"><dt>Thu</dt><dd>5 &ndash; 11 pm</dd></div>
+            <div class="flex justify-between gap-3"><dt>Fri</dt><dd>12 &ndash; 11:30 pm</dd></div>
+            <div class="flex justify-between gap-3"><dt>Sat</dt><dd>11 am &ndash; 11:30 pm</dd></div>
+            <div class="flex justify-between gap-3"><dt>Sun</dt><dd>11 am &ndash; 9 pm</dd></div>
+          </dl>
+          <a href="#hours" class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ember-light transition hover:text-cream">
+            Full hours
+            <svg class="size-3" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 border-t border-white/10 py-7 text-[11px] tracking-wide text-bone/60 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; <span id="year">2026</span> Ember Hospitality. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="#" class="transition hover:text-bone">Privacy</a>
+          <a href="#" class="transition hover:text-bone">Accessibility</a>
+          <a href="https://unsplash.com" target="_blank" rel="noopener" class="transition hover:text-bone">Photography via Unsplash</a>
+          <a href="#home" class="inline-flex items-center gap-1.5 text-bone/60 transition hover:text-bone">
+            Back to top
+            <svg class="size-3" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none relative select-none text-center" aria-hidden="true">
+      <span class="block translate-y-[18%] font-display text-[24vw] font-semibold leading-[0.7] tracking-[-0.07em] text-transparent [-webkit-text-stroke:1.5px_rgba(246,241,232,0.22)]">EMBER</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast fixed bottom-6 left-1/2 z-[90] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-full border border-white/10 bg-ink px-5 py-3.5 text-center text-sm font-medium text-cream shadow-2xl" role="status" aria-live="polite">
+    <span data-toast-text></span>
+  </div>
+
+  <button id="to-top" type="button" class="back-to-top fixed bottom-6 right-5 z-40 grid size-11 place-items-center rounded-full border border-ink/10 bg-cream text-ink shadow-lg transition hover:bg-ink hover:text-cream" aria-label="Back to top">
+    <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>
