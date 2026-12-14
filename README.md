@@ -16,6 +16,7 @@ python -m http.server
 ## What's inside
 
 - `index.html` — page markup: hero, story, new dishes, filterable menu, reservations, opening hours, reviews, contact, footer/newsletter
+- `about.html` — About us page: origin story, values, the hearth, history timeline, team, the room, visit CTA
 - `assets/css/styles.css` — custom styles layered on top of Tailwind (reveals, marquee, menu tabs, toast, reduced-motion, print)
 - `assets/js/main.js` — sticky header, mobile menu, scroll-spy nav, scroll reveals, menu filtering, live SoHo opening status, reservation + newsletter validation, toast, back-to-top
 
