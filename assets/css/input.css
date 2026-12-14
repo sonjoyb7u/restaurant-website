@@ -1,0 +1,26 @@
+/* ============================================================
+   Ember — Tailwind source
+   ------------------------------------------------------------
+   Build:  npm run build:css
+   Watch:  npm run watch:css
+   Output: assets/css/tailwind.css (generated — do not edit)
+   ============================================================ */
+
+@import "tailwindcss" source(none);
+
+@source "../../index.html";
+@source "../../about.html";
+@source "../../assets/js/main.js";
+
+@theme {
+  --color-bone: #f6f1e8;
+  --color-cream: #fbf8f2;
+  --color-sand: #eae0d0;
+  --color-ink: #15120e;
+  --color-olive: #66705a;
+  --color-ember: #ce4b24;
+  --color-ember-dark: #a83a19;
+  --color-ember-light: #f08a63;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}

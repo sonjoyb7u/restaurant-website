@@ -1,22 +1,39 @@
 # Ember — Wood-Fired Kitchen & Bar
 
 A fictional restaurant website for **Ember**, a live-fire kitchen and bar in SoHo, New York.
-Built as a single static page with Tailwind CSS (browser CDN) and vanilla ES6.
+Built as static HTML pages with Tailwind CSS (compiled locally via the CLI) and vanilla ES6.
 
 ## Run it
 
-No build step or dependencies. Double-click `index.html` to open it directly, or serve the folder:
+Install the dev tooling once, then build the stylesheet:
 
 ```bash
-npx serve .
-# or
-python -m http.server
+npm install
+npm run build:css
 ```
+
+Serve the folder and open `index.html`:
+
+```bash
+npm run serve
+# or
+npx serve .
+```
+
+When editing classes, rebuild automatically:
+
+```bash
+npm run watch:css
+```
+
+`assets/css/tailwind.css` is generated from `assets/css/input.css` — edit the theme or `@source` list there, not the output file.
 
 ## What's inside
 
 - `index.html` — page markup: hero, story, new dishes, filterable menu, reservations, opening hours, reviews, contact, footer/newsletter
 - `about.html` — About us page: origin story, values, the hearth, history timeline, team, the room, visit CTA
+- `assets/css/input.css` — Tailwind entry point: `@theme` palette/fonts and the scanned source files
+- `assets/css/tailwind.css` — compiled Tailwind output (committed so the site runs without a build)
 - `assets/css/styles.css` — custom styles layered on top of Tailwind (reveals, marquee, menu tabs, toast, reduced-motion, print)
 - `assets/js/main.js` — sticky header, mobile menu, scroll-spy nav, scroll reveals, menu filtering, live SoHo opening status, reservation + newsletter validation, toast, back-to-top
 

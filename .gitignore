@@ -4,7 +4,6 @@ Thumbs.db
 desktop.ini
 
 # Editors
-.vscode/
 .idea/
 *.swp
 *~
@@ -17,3 +16,4 @@ npm-debug.log*
 node_modules/
 dist/
 .cache/
+config.bat

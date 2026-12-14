@@ -1,0 +1,15 @@
+{
+  "name": "ember-restaurant-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ember \u2014 a live-fire kitchen and bar in SoHo, NYC. Static site built with Tailwind CSS.",
+  "scripts": {
+    "build:css": "node init && tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.css --watch",
+    "serve": "python -m http.server 3000"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
